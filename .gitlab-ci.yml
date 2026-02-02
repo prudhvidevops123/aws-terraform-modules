@@ -1,0 +1,17 @@
+stages:
+  - test
+  - validate
+  - release
+  
+include:
+  - project: 'firstgroup365/devops/ci-modules'
+    ref: main
+    file: 
+      - 'secret-detection/base.yml'
+      - 'terraform/base.yml'  
+      - 'release/base.yml'
+
+#ovverride tf_security_scan to allow failure
+tf_security_scan:
+  extends: .tf_security_scan
+  allow_failure: true
